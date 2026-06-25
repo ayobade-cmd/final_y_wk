@@ -1,0 +1,1 @@
+-m"latest_prototype.map" --heap_size=0 --stack_size=256 -i"C:/ti/ccs/ccs1250/ccs/tools/compiler/ti-cgt-armllvm_3.2.0.LTS/lib" --reread_libs --diag_wrap=off --display_error_number --warn_sections --xml_link_info="latest_prototype_linkInfo.xml" --rom_model 
