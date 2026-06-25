@@ -10,7 +10,7 @@ GEN_OPTS__FLAG := @"syscfg/device.opt"
 GEN_CMDS__FLAG := -Wl,-l"syscfg/device_linker.cmd" 
 
 ORDERED_OBJS += \
-"./main.o" \
+"./main_c_file.o" \
 "./syscfg/ti_msp_dl_config.o" \
 "./startup_mspm0g350x_ticlang.o" \
 $(GEN_CMDS__FLAG) \
@@ -121,29 +121,29 @@ endif
 
 # Add inputs and outputs from these tool invocations to the build variables 
 EXE_OUTPUTS += \
-latest_prototype.out \
+system_to_be_deployed.out \
 
 EXE_OUTPUTS__QUOTED += \
-"latest_prototype.out" \
+"system_to_be_deployed.out" \
 
 
 # All Target
 all: $(OBJS) $(GEN_CMDS)
-	@$(MAKE) --no-print-directory -Onone "latest_prototype.out"
+	@$(MAKE) --no-print-directory -Onone "system_to_be_deployed.out"
 
 # Tool invocations
-latest_prototype.out: $(OBJS) $(GEN_CMDS)
+system_to_be_deployed.out: $(OBJS) $(GEN_CMDS)
 	@echo 'Building target: "$@"'
 	@echo 'Invoking: Arm Linker'
-	"C:/ti/ccs/ccs1250/ccs/tools/compiler/ti-cgt-armllvm_3.2.0.LTS/bin/tiarmclang.exe" -march=thumbv6m -mcpu=cortex-m0plus -mfloat-abi=soft -mlittle-endian -mthumb -Og -D__MSPM0G3507__ -g -Wl,-m"latest_prototype.map" -Wl,--heap_size=0 -Wl,--stack_size=256 -Wl,-i"C:/ti/ccs/ccs1250/ccs/tools/compiler/ti-cgt-armllvm_3.2.0.LTS/lib" -Wl,--reread_libs -Wl,--diag_wrap=off -Wl,--display_error_number -Wl,--warn_sections -Wl,--xml_link_info="latest_prototype_linkInfo.xml" -Wl,--rom_model -o "latest_prototype.out" $(ORDERED_OBJS)
+	"C:/ti/ccs/ccs1250/ccs/tools/compiler/ti-cgt-armllvm_3.2.0.LTS/bin/tiarmclang.exe" -march=thumbv6m -mcpu=cortex-m0plus -mfloat-abi=soft -mlittle-endian -mthumb -Og -D__MSPM0G3507__ -g -Wl,-m"system_to_be_deployed.map" -Wl,--heap_size=0 -Wl,--stack_size=256 -Wl,-i"C:/ti/ccs/ccs1250/ccs/tools/compiler/ti-cgt-armllvm_3.2.0.LTS/lib" -Wl,--reread_libs -Wl,--diag_wrap=off -Wl,--display_error_number -Wl,--warn_sections -Wl,--xml_link_info="system_to_be_deployed_linkInfo.xml" -Wl,--rom_model -o "system_to_be_deployed.out" $(ORDERED_OBJS)
 	@echo 'Finished building target: "$@"'
 	@echo ' '
 
 # Other Targets
 clean:
 	-$(RM) $(GEN_MISC_FILES__QUOTED)$(GEN_FILES__QUOTED)$(EXE_OUTPUTS__QUOTED)
-	-$(RM) "main.o" "syscfg\ti_msp_dl_config.o" "startup_mspm0g350x_ticlang.o" 
-	-$(RM) "main.d" "syscfg\ti_msp_dl_config.d" "startup_mspm0g350x_ticlang.d" 
+	-$(RM) "main_c_file.o" "syscfg\ti_msp_dl_config.o" "startup_mspm0g350x_ticlang.o" 
+	-$(RM) "main_c_file.d" "syscfg\ti_msp_dl_config.d" "startup_mspm0g350x_ticlang.d" 
 	-$(RMDIR) $(GEN_MISC_DIRS__QUOTED)
 	-@echo 'Finished clean'
 	-@echo ' '

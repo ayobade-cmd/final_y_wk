@@ -18,10 +18,10 @@
  * | AC text widget   | Ref text widget  |
  * ||SWITCH| STATE:\\\||SWITCH| STATE:\\\|                                   |
  * |_____________________________________|
- * |         Light Point Logo            |
- * |        Lighting point widget        |
- * |         |SWITCH| STATE:\\\          |
- * |_______________________-setting_logo-|
+ * |    Light Point Logo|  fan  |        |
+ * |  Lighting widget   |  wid. |        |
+ * | |SWITCH| STATE:\\\ |  sta  |        |
+ * |____________________|_____-wifi_logo-|
  *
  */
 void draw_prof_ale_office_page(void)
@@ -66,24 +66,44 @@ void draw_prof_ale_office_page(void)
     drawString2Buffer(262, 109, "OFF", 2.5);
 
     // ================= LOWER CONTAINER =================
+//    lcd_drawRect(1, 132, 318, 107, text_color);
+//    lcd_drawRect(208, 132, 1, 105, text_color);
+//
+//    // lighting logo
+//    drawBitmap2Buffer(100, 148, 4, 2);
+//    drawBitmap2Buffer(72, 148, 2, 2);
+//    // text
+//    drawString2Buffer(32, 188, "LIGHT POINT", 2);
+//
+//    // switch
+////    lcd_drawRect(95, 212, 60, 18, text_color);
+//    lcd_drawTopRoundRect(24, 212, 142, 25, text_color);
+//    drawString2Buffer(30, 219, "STATE: ", 2.5);
+//
+//    // state
+//    drawString2Buffer(120, 219, "OFF", 2.5);
+
     lcd_drawRect(1, 132, 318, 107, text_color);
+    lcd_drawRect(158, 132, 1, 105, text_color);
+    lcd_drawRect(245, 132, 1, 105, text_color);
 
     // lighting logo
-    drawBitmap2Buffer(128, 148, 2, 2);
-
+    drawBitmap2Buffer(168, 148, 4, 2); // fan
+    drawBitmap2Buffer(56, 148, 2, 2); // wifi
     // text
-    drawString2Buffer(88, 188, "LIGHT POINT", 2);
-
+    drawString2Buffer(12, 188, "LIGHT POINT", 2);
+    drawString2Buffer(165, 188, "FAN IS", 2);
     // switch
 //    lcd_drawRect(95, 212, 60, 18, text_color);
-    lcd_drawTopRoundRect(80, 212, 142, 25, text_color);
-    drawString2Buffer(86, 219, "STATE: ", 2.5);
+    lcd_drawTopRoundRect(4, 212, 142, 25, text_color);
+    drawString2Buffer(10, 219, "STATE: ", 2.5);
 
     // state
-    drawString2Buffer(176, 219, "OFF", 2.5);
+    drawString2Buffer(100, 219, "OFF", 2.5); //LP
+    drawString2Buffer(180, 210, "OFF", 2.5); //fan
 
     // settings logo bottom-right
-    drawGUIlogo2buffer(285, 218, 5, 2);
+    drawBitmap2Buffer(250, 184, 3, 2);
 
     flushBuffer2Disp();
 }

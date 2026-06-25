@@ -61,10 +61,56 @@ volatile uint8_t spi_rx_data = 0;
 volatile bool spi_error_flag = false;
 
 char test[10];
+#define STATE_SCALE 2.5
 
 
 
+// buffer length for state of load
+#define LOAD_BUFFER_SIZE 180
 
-#define BMP_WIDTH   32
-#define BMP_HEIGHT  16
+
+// define load numbers
+#define Air_Conditioner  0
+#define Refrigerator     1
+#define Light_Point      2
+#define Fan_Point        3
+
+// define boundaries for touch
+#define ac_x1 850
+#define ac_x2 2257
+#define ac_y1 581
+#define ac_y2 2016
+
+#define ref_x1 551
+#define ref_x2 2103
+#define ref_y1 2137
+#define ref_y2 3544
+
+#define lp_x1 2477
+#define lp_x2 3479
+#define lp_y1 463
+#define lp_y2 1822
+
+#define fp_x1 2387
+#define fp_x2 3356
+#define fp_y1 2297
+#define fp_y2 2504
+
+#define wif_x1 2511
+#define wif_x2 3839
+#define wif_y1 2983
+#define wif_y2 3657
+
+// define state points
+#define ac_x 108
+#define ac_y 109
+
+#define ref_x 262
+#define ref_y 109
+
+#define lp_x 100
+#define lp_y 219
+
+#define fan_x 180
+#define fan_y 210
 

@@ -92,11 +92,11 @@ extern "C" {
 
 
 
-/* Defines for TIMER_test */
-#define TIMER_test_INST                                                  (TIMA0)
-#define TIMER_test_INST_IRQHandler                              TIMA0_IRQHandler
-#define TIMER_test_INST_INT_IRQN                                (TIMA0_INT_IRQn)
-#define TIMER_test_INST_LOAD_VALUE                                       (8191U)
+/* Defines for one_sec_timer */
+#define one_sec_timer_INST                                               (TIMA0)
+#define one_sec_timer_INST_IRQHandler                           TIMA0_IRQHandler
+#define one_sec_timer_INST_INT_IRQN                             (TIMA0_INT_IRQn)
+#define one_sec_timer_INST_LOAD_VALUE                                    (8191U)
 /* Defines for READ_TOUCH_TIMER */
 #define READ_TOUCH_TIMER_INST                                            (TIMG7)
 #define READ_TOUCH_TIMER_INST_IRQHandler                        TIMG7_IRQHandler
@@ -105,38 +105,22 @@ extern "C" {
 
 
 
-/* Defines for RS_485_UART */
-#define RS_485_UART_INST                                                   UART3
-#define RS_485_UART_INST_FREQUENCY                                         32768
-#define RS_485_UART_INST_IRQHandler                             UART3_IRQHandler
-#define RS_485_UART_INST_INT_IRQN                                 UART3_INT_IRQn
-#define GPIO_RS_485_UART_RX_PORT                                           GPIOB
-#define GPIO_RS_485_UART_TX_PORT                                           GPIOB
-#define GPIO_RS_485_UART_RX_PIN                                    DL_GPIO_PIN_3
-#define GPIO_RS_485_UART_TX_PIN                                    DL_GPIO_PIN_2
-#define GPIO_RS_485_UART_IOMUX_RX                                (IOMUX_PINCM16)
-#define GPIO_RS_485_UART_IOMUX_TX                                (IOMUX_PINCM15)
-#define GPIO_RS_485_UART_IOMUX_RX_FUNC                 IOMUX_PINCM16_PF_UART3_RX
-#define GPIO_RS_485_UART_IOMUX_TX_FUNC                 IOMUX_PINCM15_PF_UART3_TX
-#define RS_485_UART_BAUD_RATE                                             (9600)
-#define RS_485_UART_IBRD_33_kHZ_9600_BAUD                                    (1)
-#define RS_485_UART_FBRD_33_kHZ_9600_BAUD                                    (9)
 /* Defines for Putty_uart */
 #define Putty_uart_INST                                                    UART0
-#define Putty_uart_INST_FREQUENCY                                       35000000
+#define Putty_uart_INST_FREQUENCY                                        4000000
 #define Putty_uart_INST_IRQHandler                              UART0_IRQHandler
 #define Putty_uart_INST_INT_IRQN                                  UART0_INT_IRQn
-#define GPIO_Putty_uart_RX_PORT                                            GPIOA
-#define GPIO_Putty_uart_TX_PORT                                            GPIOA
-#define GPIO_Putty_uart_RX_PIN                                    DL_GPIO_PIN_11
-#define GPIO_Putty_uart_TX_PIN                                    DL_GPIO_PIN_10
-#define GPIO_Putty_uart_IOMUX_RX                                 (IOMUX_PINCM22)
-#define GPIO_Putty_uart_IOMUX_TX                                 (IOMUX_PINCM21)
-#define GPIO_Putty_uart_IOMUX_RX_FUNC                  IOMUX_PINCM22_PF_UART0_RX
-#define GPIO_Putty_uart_IOMUX_TX_FUNC                  IOMUX_PINCM21_PF_UART0_TX
-#define Putty_uart_BAUD_RATE                                            (230400)
-#define Putty_uart_IBRD_35_MHZ_230400_BAUD                                   (9)
-#define Putty_uart_FBRD_35_MHZ_230400_BAUD                                  (32)
+#define GPIO_Putty_uart_RX_PORT                                            GPIOB
+#define GPIO_Putty_uart_TX_PORT                                            GPIOB
+#define GPIO_Putty_uart_RX_PIN                                     DL_GPIO_PIN_1
+#define GPIO_Putty_uart_TX_PIN                                     DL_GPIO_PIN_0
+#define GPIO_Putty_uart_IOMUX_RX                                 (IOMUX_PINCM13)
+#define GPIO_Putty_uart_IOMUX_TX                                 (IOMUX_PINCM12)
+#define GPIO_Putty_uart_IOMUX_RX_FUNC                  IOMUX_PINCM13_PF_UART0_RX
+#define GPIO_Putty_uart_IOMUX_TX_FUNC                  IOMUX_PINCM12_PF_UART0_TX
+#define Putty_uart_BAUD_RATE                                              (9600)
+#define Putty_uart_IBRD_4_MHZ_9600_BAUD                                     (26)
+#define Putty_uart_FBRD_4_MHZ_9600_BAUD                                      (3)
 
 
 
@@ -174,9 +158,18 @@ extern "C" {
 
 
 
-/* Defines for DMA_CH0 */
-#define DMA_CH0_CHAN_ID                                                      (0)
-#define Putty_uart_INST_DMA_TRIGGER                          (DMA_UART0_TX_TRIG)
+/* Defines for ADC12_0 */
+#define ADC12_0_INST                                                        ADC0
+#define ADC12_0_INST_IRQHandler                                  ADC0_IRQHandler
+#define ADC12_0_INST_INT_IRQN                                    (ADC0_INT_IRQn)
+#define ADC12_0_ADCMEM_0                                      DL_ADC12_MEM_IDX_0
+#define ADC12_0_ADCMEM_0_REF                     DL_ADC12_REFERENCE_VOLTAGE_VDDA
+#define ADC12_0_ADCMEM_0_REF_VOLTAGE_V                                       3.3
+#define GPIO_ADC12_0_C0_PORT                                               GPIOA
+#define GPIO_ADC12_0_C0_PIN                                       DL_GPIO_PIN_27
+#define GPIO_ADC12_0_IOMUX_C0                                    (IOMUX_PINCM60)
+#define GPIO_ADC12_0_IOMUX_C0_FUNC                (IOMUX_PINCM60_PF_UNCONNECTED)
+
 
 
 /* Port definition for Pin Group GPIO_Touch_IRQ_PORT */
@@ -184,7 +177,7 @@ extern "C" {
 
 /* Defines for GPIO_Touch_IRQ_PIN: GPIOB.12 with pinCMx 29 on package pin 64 */
 // groups represented: ["Input_Pin_port","GPIO_Touch_IRQ_PORT"]
-// pins affected: ["utility_state","Input_test","GPIO_Touch_IRQ_PIN"]
+// pins affected: ["utility_state","GPIO_Touch_IRQ_PIN"]
 #define GPIO_MULTIPLE_GPIOB_INT_IRQN                            (GPIOB_INT_IRQn)
 #define GPIO_MULTIPLE_GPIOB_INT_IIDX            (DL_INTERRUPT_GROUP1_IIDX_GPIOB)
 #define GPIO_Touch_IRQ_PORT_GPIO_Touch_IRQ_PIN_IIDX         (DL_GPIO_IIDX_DIO12)
@@ -223,31 +216,43 @@ extern "C" {
 /* Defines for TOUCH_CS: GPIOA.22 with pinCMx 47 on package pin 18 */
 #define GPIO_CONTROL_PORT_TOUCH_CS_PIN                          (DL_GPIO_PIN_22)
 #define GPIO_CONTROL_PORT_TOUCH_CS_IOMUX                         (IOMUX_PINCM47)
-/* Defines for Reset_pin: GPIOA.13 with pinCMx 35 on package pin 6 */
-#define GPIO_CONTROL_PORT_Reset_pin_PIN                         (DL_GPIO_PIN_13)
-#define GPIO_CONTROL_PORT_Reset_pin_IOMUX                        (IOMUX_PINCM35)
-/* Defines for relay_pin: GPIOA.31 with pinCMx 6 on package pin 39 */
-#define Control_port_relay_pin_PORT                                      (GPIOA)
-#define Control_port_relay_pin_PIN                              (DL_GPIO_PIN_31)
-#define Control_port_relay_pin_IOMUX                              (IOMUX_PINCM6)
-/* Defines for leaveON: GPIOB.4 with pinCMx 17 on package pin 52 */
-#define Control_port_leaveON_PORT                                        (GPIOB)
-#define Control_port_leaveON_PIN                                 (DL_GPIO_PIN_4)
-#define Control_port_leaveON_IOMUX                               (IOMUX_PINCM17)
-/* Port definition for Pin Group Input_Pin_port */
-#define Input_Pin_port_PORT                                              (GPIOB)
-
-/* Defines for load_state: GPIOB.9 with pinCMx 26 on package pin 61 */
-#define Input_Pin_port_load_state_PIN                            (DL_GPIO_PIN_9)
-#define Input_Pin_port_load_state_IOMUX                          (IOMUX_PINCM26)
+/* Defines for lp_ctrl_relay: GPIOB.13 with pinCMx 30 on package pin 1 */
+#define Control_port_lp_ctrl_relay_PORT                                  (GPIOB)
+#define Control_port_lp_ctrl_relay_PIN                          (DL_GPIO_PIN_13)
+#define Control_port_lp_ctrl_relay_IOMUX                         (IOMUX_PINCM30)
+/* Defines for ac_ctrl_relay: GPIOA.11 with pinCMx 22 on package pin 57 */
+#define Control_port_ac_ctrl_relay_PORT                                  (GPIOA)
+#define Control_port_ac_ctrl_relay_PIN                          (DL_GPIO_PIN_11)
+#define Control_port_ac_ctrl_relay_IOMUX                         (IOMUX_PINCM22)
+/* Defines for ref_ctrl_relay: GPIOB.15 with pinCMx 32 on package pin 3 */
+#define Control_port_ref_ctrl_relay_PORT                                 (GPIOB)
+#define Control_port_ref_ctrl_relay_PIN                         (DL_GPIO_PIN_15)
+#define Control_port_ref_ctrl_relay_IOMUX                        (IOMUX_PINCM32)
+/* Defines for fan_ctrl_relay: GPIOA.8 with pinCMx 19 on package pin 54 */
+#define Control_port_fan_ctrl_relay_PORT                                 (GPIOA)
+#define Control_port_fan_ctrl_relay_PIN                          (DL_GPIO_PIN_8)
+#define Control_port_fan_ctrl_relay_IOMUX                        (IOMUX_PINCM19)
+/* Defines for lp_state: GPIOA.18 with pinCMx 40 on package pin 11 */
+#define Input_Pin_port_lp_state_PORT                                     (GPIOA)
+#define Input_Pin_port_lp_state_PIN                             (DL_GPIO_PIN_18)
+#define Input_Pin_port_lp_state_IOMUX                            (IOMUX_PINCM40)
 /* Defines for utility_state: GPIOB.24 with pinCMx 52 on package pin 23 */
+#define Input_Pin_port_utility_state_PORT                                (GPIOB)
 #define Input_Pin_port_utility_state_IIDX                   (DL_GPIO_IIDX_DIO24)
 #define Input_Pin_port_utility_state_PIN                        (DL_GPIO_PIN_24)
 #define Input_Pin_port_utility_state_IOMUX                       (IOMUX_PINCM52)
-/* Defines for Input_test: GPIOB.21 with pinCMx 49 on package pin 20 */
-#define Input_Pin_port_Input_test_IIDX                      (DL_GPIO_IIDX_DIO21)
-#define Input_Pin_port_Input_test_PIN                           (DL_GPIO_PIN_21)
-#define Input_Pin_port_Input_test_IOMUX                          (IOMUX_PINCM49)
+/* Defines for ac_state: GPIOB.9 with pinCMx 26 on package pin 61 */
+#define Input_Pin_port_ac_state_PORT                                     (GPIOB)
+#define Input_Pin_port_ac_state_PIN                              (DL_GPIO_PIN_9)
+#define Input_Pin_port_ac_state_IOMUX                            (IOMUX_PINCM26)
+/* Defines for ref_state: GPIOB.19 with pinCMx 45 on package pin 16 */
+#define Input_Pin_port_ref_state_PORT                                    (GPIOB)
+#define Input_Pin_port_ref_state_PIN                            (DL_GPIO_PIN_19)
+#define Input_Pin_port_ref_state_IOMUX                           (IOMUX_PINCM45)
+/* Defines for fan_state: GPIOB.16 with pinCMx 33 on package pin 4 */
+#define Input_Pin_port_fan_state_PORT                                    (GPIOB)
+#define Input_Pin_port_fan_state_PIN                            (DL_GPIO_PIN_16)
+#define Input_Pin_port_fan_state_IOMUX                           (IOMUX_PINCM33)
 
 
 /* clang-format on */
@@ -257,13 +262,12 @@ void SYSCFG_DL_initPower(void);
 void SYSCFG_DL_GPIO_init(void);
 void SYSCFG_DL_SYSCTL_init(void);
 void SYSCFG_DL_BACKLIGHT_CONTROL_init(void);
-void SYSCFG_DL_TIMER_test_init(void);
+void SYSCFG_DL_one_sec_timer_init(void);
 void SYSCFG_DL_READ_TOUCH_TIMER_init(void);
-void SYSCFG_DL_RS_485_UART_init(void);
 void SYSCFG_DL_Putty_uart_init(void);
 void SYSCFG_DL_SPI_LCD_init(void);
 void SYSCFG_DL_SPI_TOUCH_init(void);
-void SYSCFG_DL_DMA_init(void);
+void SYSCFG_DL_ADC12_0_init(void);
 
 
 bool SYSCFG_DL_saveConfiguration(void);

@@ -41,9 +41,8 @@
 #include "ti_msp_dl_config.h"
 
 DL_TimerA_backupConfig gBACKLIGHT_CONTROLBackup;
-DL_TimerA_backupConfig gTIMER_testBackup;
+DL_TimerA_backupConfig gone_sec_timerBackup;
 DL_TimerG_backupConfig gREAD_TOUCH_TIMERBackup;
-DL_UART_Main_backupConfig gRS_485_UARTBackup;
 DL_SPI_backupConfig gSPI_LCDBackup;
 DL_SPI_backupConfig gSPI_TOUCHBackup;
 
@@ -58,18 +57,17 @@ SYSCONFIG_WEAK void SYSCFG_DL_init(void)
     /* Module-Specific Initializations*/
     SYSCFG_DL_SYSCTL_init();
     SYSCFG_DL_BACKLIGHT_CONTROL_init();
-    SYSCFG_DL_TIMER_test_init();
+    SYSCFG_DL_one_sec_timer_init();
     SYSCFG_DL_READ_TOUCH_TIMER_init();
-    SYSCFG_DL_RS_485_UART_init();
     SYSCFG_DL_Putty_uart_init();
     SYSCFG_DL_SPI_LCD_init();
     SYSCFG_DL_SPI_TOUCH_init();
-    SYSCFG_DL_DMA_init();
+    SYSCFG_DL_ADC12_0_init();
     /* Ensure backup structures have no valid state */
 	gBACKLIGHT_CONTROLBackup.backupRdy 	= false;
-	gTIMER_testBackup.backupRdy 	= false;
+	gone_sec_timerBackup.backupRdy 	= false;
 	gREAD_TOUCH_TIMERBackup.backupRdy 	= false;
-	gRS_485_UARTBackup.backupRdy 	= false;
+
 	gSPI_LCDBackup.backupRdy 	= false;
 	gSPI_TOUCHBackup.backupRdy 	= false;
 
@@ -83,9 +81,8 @@ SYSCONFIG_WEAK bool SYSCFG_DL_saveConfiguration(void)
     bool retStatus = true;
 
 	retStatus &= DL_TimerA_saveConfiguration(BACKLIGHT_CONTROL_INST, &gBACKLIGHT_CONTROLBackup);
-	retStatus &= DL_TimerA_saveConfiguration(TIMER_test_INST, &gTIMER_testBackup);
+	retStatus &= DL_TimerA_saveConfiguration(one_sec_timer_INST, &gone_sec_timerBackup);
 	retStatus &= DL_TimerG_saveConfiguration(READ_TOUCH_TIMER_INST, &gREAD_TOUCH_TIMERBackup);
-	retStatus &= DL_UART_Main_saveConfiguration(RS_485_UART_INST, &gRS_485_UARTBackup);
 	retStatus &= DL_SPI_saveConfiguration(SPI_LCD_INST, &gSPI_LCDBackup);
 	retStatus &= DL_SPI_saveConfiguration(SPI_TOUCH_INST, &gSPI_TOUCHBackup);
 
@@ -98,9 +95,8 @@ SYSCONFIG_WEAK bool SYSCFG_DL_restoreConfiguration(void)
     bool retStatus = true;
 
 	retStatus &= DL_TimerA_restoreConfiguration(BACKLIGHT_CONTROL_INST, &gBACKLIGHT_CONTROLBackup, false);
-	retStatus &= DL_TimerA_restoreConfiguration(TIMER_test_INST, &gTIMER_testBackup, false);
+	retStatus &= DL_TimerA_restoreConfiguration(one_sec_timer_INST, &gone_sec_timerBackup, false);
 	retStatus &= DL_TimerG_restoreConfiguration(READ_TOUCH_TIMER_INST, &gREAD_TOUCH_TIMERBackup, false);
-	retStatus &= DL_UART_Main_restoreConfiguration(RS_485_UART_INST, &gRS_485_UARTBackup);
 	retStatus &= DL_SPI_restoreConfiguration(SPI_LCD_INST, &gSPI_LCDBackup);
 	retStatus &= DL_SPI_restoreConfiguration(SPI_TOUCH_INST, &gSPI_TOUCHBackup);
 
@@ -112,24 +108,22 @@ SYSCONFIG_WEAK void SYSCFG_DL_initPower(void)
     DL_GPIO_reset(GPIOA);
     DL_GPIO_reset(GPIOB);
     DL_TimerA_reset(BACKLIGHT_CONTROL_INST);
-    DL_TimerA_reset(TIMER_test_INST);
+    DL_TimerA_reset(one_sec_timer_INST);
     DL_TimerG_reset(READ_TOUCH_TIMER_INST);
-    DL_UART_Main_reset(RS_485_UART_INST);
     DL_UART_Main_reset(Putty_uart_INST);
     DL_SPI_reset(SPI_LCD_INST);
     DL_SPI_reset(SPI_TOUCH_INST);
-
+    DL_ADC12_reset(ADC12_0_INST);
 
     DL_GPIO_enablePower(GPIOA);
     DL_GPIO_enablePower(GPIOB);
     DL_TimerA_enablePower(BACKLIGHT_CONTROL_INST);
-    DL_TimerA_enablePower(TIMER_test_INST);
+    DL_TimerA_enablePower(one_sec_timer_INST);
     DL_TimerG_enablePower(READ_TOUCH_TIMER_INST);
-    DL_UART_Main_enablePower(RS_485_UART_INST);
     DL_UART_Main_enablePower(Putty_uart_INST);
     DL_SPI_enablePower(SPI_LCD_INST);
     DL_SPI_enablePower(SPI_TOUCH_INST);
-
+    DL_ADC12_enablePower(ADC12_0_INST);
     delay_cycles(POWER_STARTUP_DELAY);
 }
 
@@ -139,10 +133,6 @@ SYSCONFIG_WEAK void SYSCFG_DL_GPIO_init(void)
     DL_GPIO_initPeripheralOutputFunction(GPIO_BACKLIGHT_CONTROL_C1_IOMUX,GPIO_BACKLIGHT_CONTROL_C1_IOMUX_FUNC);
     DL_GPIO_enableOutput(GPIO_BACKLIGHT_CONTROL_C1_PORT, GPIO_BACKLIGHT_CONTROL_C1_PIN);
 
-    DL_GPIO_initPeripheralOutputFunction(
-        GPIO_RS_485_UART_IOMUX_TX, GPIO_RS_485_UART_IOMUX_TX_FUNC);
-    DL_GPIO_initPeripheralInputFunction(
-        GPIO_RS_485_UART_IOMUX_RX, GPIO_RS_485_UART_IOMUX_RX_FUNC);
     DL_GPIO_initPeripheralOutputFunction(
         GPIO_Putty_uart_IOMUX_TX, GPIO_Putty_uart_IOMUX_TX_FUNC);
     DL_GPIO_initPeripheralInputFunction(
@@ -158,6 +148,9 @@ SYSCONFIG_WEAK void SYSCFG_DL_GPIO_init(void)
         GPIO_SPI_TOUCH_IOMUX_PICO, GPIO_SPI_TOUCH_IOMUX_PICO_FUNC);
     DL_GPIO_initPeripheralInputFunction(
         GPIO_SPI_TOUCH_IOMUX_POCI, GPIO_SPI_TOUCH_IOMUX_POCI_FUNC);
+
+    
+	DL_GPIO_setAnalogInternalResistor(GPIO_ADC12_0_IOMUX_C0, DL_GPIO_RESISTOR_PULL_DOWN);
 
     DL_GPIO_initDigitalInputFeatures(GPIO_Touch_IRQ_PORT_GPIO_Touch_IRQ_PIN_IOMUX,
 		 DL_GPIO_INVERSION_DISABLE, DL_GPIO_RESISTOR_PULL_UP,
@@ -179,15 +172,15 @@ SYSCONFIG_WEAK void SYSCFG_DL_GPIO_init(void)
 
     DL_GPIO_initDigitalOutput(GPIO_CONTROL_PORT_TOUCH_CS_IOMUX);
 
-    DL_GPIO_initDigitalOutput(GPIO_CONTROL_PORT_Reset_pin_IOMUX);
+    DL_GPIO_initDigitalOutput(Control_port_lp_ctrl_relay_IOMUX);
 
-    DL_GPIO_initDigitalOutputFeatures(Control_port_relay_pin_IOMUX,
-		 DL_GPIO_INVERSION_DISABLE, DL_GPIO_RESISTOR_NONE,
-		 DL_GPIO_DRIVE_STRENGTH_HIGH, DL_GPIO_HIZ_DISABLE);
+    DL_GPIO_initDigitalOutput(Control_port_ac_ctrl_relay_IOMUX);
 
-    DL_GPIO_initDigitalOutput(Control_port_leaveON_IOMUX);
+    DL_GPIO_initDigitalOutput(Control_port_ref_ctrl_relay_IOMUX);
 
-    DL_GPIO_initDigitalInputFeatures(Input_Pin_port_load_state_IOMUX,
+    DL_GPIO_initDigitalOutput(Control_port_fan_ctrl_relay_IOMUX);
+
+    DL_GPIO_initDigitalInputFeatures(Input_Pin_port_lp_state_IOMUX,
 		 DL_GPIO_INVERSION_DISABLE, DL_GPIO_RESISTOR_PULL_DOWN,
 		 DL_GPIO_HYSTERESIS_DISABLE, DL_GPIO_WAKEUP_DISABLE);
 
@@ -195,15 +188,23 @@ SYSCONFIG_WEAK void SYSCFG_DL_GPIO_init(void)
 		 DL_GPIO_INVERSION_DISABLE, DL_GPIO_RESISTOR_PULL_DOWN,
 		 DL_GPIO_HYSTERESIS_DISABLE, DL_GPIO_WAKEUP_DISABLE);
 
-    DL_GPIO_initDigitalInputFeatures(Input_Pin_port_Input_test_IOMUX,
-		 DL_GPIO_INVERSION_DISABLE, DL_GPIO_RESISTOR_PULL_UP,
+    DL_GPIO_initDigitalInputFeatures(Input_Pin_port_ac_state_IOMUX,
+		 DL_GPIO_INVERSION_DISABLE, DL_GPIO_RESISTOR_PULL_DOWN,
+		 DL_GPIO_HYSTERESIS_DISABLE, DL_GPIO_WAKEUP_DISABLE);
+
+    DL_GPIO_initDigitalInputFeatures(Input_Pin_port_ref_state_IOMUX,
+		 DL_GPIO_INVERSION_DISABLE, DL_GPIO_RESISTOR_PULL_DOWN,
+		 DL_GPIO_HYSTERESIS_DISABLE, DL_GPIO_WAKEUP_DISABLE);
+
+    DL_GPIO_initDigitalInputFeatures(Input_Pin_port_fan_state_IOMUX,
+		 DL_GPIO_INVERSION_DISABLE, DL_GPIO_RESISTOR_PULL_DOWN,
 		 DL_GPIO_HYSTERESIS_DISABLE, DL_GPIO_WAKEUP_DISABLE);
 
     DL_GPIO_clearPins(GPIOA, GPIO_RS_485_GRP_DE_RE_PIN |
 		GPIO_CONTROL_PORT_LCD_D_C_PIN |
 		GPIO_CONTROL_PORT_TOUCH_CS_PIN |
-		GPIO_CONTROL_PORT_Reset_pin_PIN |
-		Control_port_relay_pin_PIN);
+		Control_port_ac_ctrl_relay_PIN |
+		Control_port_fan_ctrl_relay_PIN);
     DL_GPIO_setPins(GPIOA, GPIO_CONTROL_PORT_LCD_CS_PIN |
 		GPIO_CONTROL_PORT_LCD_RST_PIN);
     DL_GPIO_enableOutput(GPIOA, GPIO_RS_485_GRP_DE_RE_PIN |
@@ -211,25 +212,25 @@ SYSCONFIG_WEAK void SYSCFG_DL_GPIO_init(void)
 		GPIO_CONTROL_PORT_LCD_RST_PIN |
 		GPIO_CONTROL_PORT_LCD_D_C_PIN |
 		GPIO_CONTROL_PORT_TOUCH_CS_PIN |
-		GPIO_CONTROL_PORT_Reset_pin_PIN |
-		Control_port_relay_pin_PIN);
+		Control_port_ac_ctrl_relay_PIN |
+		Control_port_fan_ctrl_relay_PIN);
     DL_GPIO_clearPins(GPIOB, GPIO_test_LEDs_My_Pin1_Blue_PIN |
 		GPIO_test_LEDs_My_pin2_Red_PIN |
 		GPIO_test_LEDs_My_pin2_Green_PIN |
-		Control_port_leaveON_PIN);
+		Control_port_lp_ctrl_relay_PIN |
+		Control_port_ref_ctrl_relay_PIN);
     DL_GPIO_enableOutput(GPIOB, GPIO_test_LEDs_My_Pin1_Blue_PIN |
 		GPIO_test_LEDs_My_pin2_Red_PIN |
 		GPIO_test_LEDs_My_pin2_Green_PIN |
-		Control_port_leaveON_PIN);
-    DL_GPIO_setLowerPinsPolarity(GPIOB, DL_GPIO_PIN_12_EDGE_FALL);
-    DL_GPIO_setUpperPinsPolarity(GPIOB, DL_GPIO_PIN_24_EDGE_RISE_FALL |
-		DL_GPIO_PIN_21_EDGE_FALL);
+		Control_port_lp_ctrl_relay_PIN |
+		Control_port_ref_ctrl_relay_PIN);
+    DL_GPIO_setLowerPinsPolarity(GPIOB, DL_GPIO_PIN_12_EDGE_FALL |
+		DL_GPIO_PIN_9_EDGE_FALL);
+    DL_GPIO_setUpperPinsPolarity(GPIOB, DL_GPIO_PIN_24_EDGE_RISE_FALL);
     DL_GPIO_clearInterruptStatus(GPIOB, GPIO_Touch_IRQ_PORT_GPIO_Touch_IRQ_PIN_PIN |
-		Input_Pin_port_utility_state_PIN |
-		Input_Pin_port_Input_test_PIN);
+		Input_Pin_port_utility_state_PIN);
     DL_GPIO_enableInterrupt(GPIOB, GPIO_Touch_IRQ_PORT_GPIO_Touch_IRQ_PIN_PIN |
-		Input_Pin_port_utility_state_PIN |
-		Input_Pin_port_Input_test_PIN);
+		Input_Pin_port_utility_state_PIN);
 
 }
 
@@ -256,6 +257,9 @@ SYSCONFIG_WEAK void SYSCFG_DL_SYSCTL_init(void)
 
     
 	DL_SYSCTL_setSYSOSCFreq(DL_SYSCTL_SYSOSC_FREQ_4M);
+	/* Set default configuration */
+	DL_SYSCTL_disableHFXT();
+	DL_SYSCTL_disableSYSPLL();
     DL_SYSCTL_configSYSPLL((DL_SYSCTL_SYSPLLConfig *) &gSYSPLLConfig);
     DL_SYSCTL_setULPCLKDivider(DL_SYSCTL_ULPCLK_DIV_2);
     DL_SYSCTL_enableMFCLK();
@@ -320,7 +324,7 @@ SYSCONFIG_WEAK void SYSCFG_DL_BACKLIGHT_CONTROL_init(void) {
  * timerClkFreq = (timerClkSrc / (timerClkDivRatio * (timerClkPrescale + 1)))
  *   8192 Hz = 8192 Hz / (4 * (0 + 1))
  */
-static const DL_TimerA_ClockConfig gTIMER_testClockConfig = {
+static const DL_TimerA_ClockConfig gone_sec_timerClockConfig = {
     .clockSel    = DL_TIMER_CLOCK_LFCLK,
     .divideRatio = DL_TIMER_CLOCK_DIVIDE_4,
     .prescale    = 0U,
@@ -328,24 +332,24 @@ static const DL_TimerA_ClockConfig gTIMER_testClockConfig = {
 
 /*
  * Timer load value (where the counter starts from) is calculated as (timerPeriod * timerClockFreq) - 1
- * TIMER_test_INST_LOAD_VALUE = (1s * 8192 Hz) - 1
+ * one_sec_timer_INST_LOAD_VALUE = (1s * 8192 Hz) - 1
  */
-static const DL_TimerA_TimerConfig gTIMER_testTimerConfig = {
-    .period     = TIMER_test_INST_LOAD_VALUE,
+static const DL_TimerA_TimerConfig gone_sec_timerTimerConfig = {
+    .period     = one_sec_timer_INST_LOAD_VALUE,
     .timerMode  = DL_TIMER_TIMER_MODE_PERIODIC_UP,
     .startTimer = DL_TIMER_START,
 };
 
-SYSCONFIG_WEAK void SYSCFG_DL_TIMER_test_init(void) {
+SYSCONFIG_WEAK void SYSCFG_DL_one_sec_timer_init(void) {
 
-    DL_TimerA_setClockConfig(TIMER_test_INST,
-        (DL_TimerA_ClockConfig *) &gTIMER_testClockConfig);
+    DL_TimerA_setClockConfig(one_sec_timer_INST,
+        (DL_TimerA_ClockConfig *) &gone_sec_timerClockConfig);
 
-    DL_TimerA_initTimerMode(TIMER_test_INST,
-        (DL_TimerA_TimerConfig *) &gTIMER_testTimerConfig);
-    DL_TimerA_enableInterrupt(TIMER_test_INST , DL_TIMERA_INTERRUPT_CC0_UP_EVENT);
-	NVIC_SetPriority(TIMER_test_INST_INT_IRQN, 0);
-    DL_TimerA_enableClock(TIMER_test_INST);
+    DL_TimerA_initTimerMode(one_sec_timer_INST,
+        (DL_TimerA_TimerConfig *) &gone_sec_timerTimerConfig);
+    DL_TimerA_enableInterrupt(one_sec_timer_INST , DL_TIMERA_INTERRUPT_CC0_UP_EVENT);
+	NVIC_SetPriority(one_sec_timer_INST_INT_IRQN, 0);
+    DL_TimerA_enableClock(one_sec_timer_INST);
 
 
 
@@ -392,43 +396,8 @@ SYSCONFIG_WEAK void SYSCFG_DL_READ_TOUCH_TIMER_init(void) {
 }
 
 
-static const DL_UART_Main_ClockConfig gRS_485_UARTClockConfig = {
-    .clockSel    = DL_UART_MAIN_CLOCK_LFCLK,
-    .divideRatio = DL_UART_MAIN_CLOCK_DIVIDE_RATIO_1
-};
-
-static const DL_UART_Main_Config gRS_485_UARTConfig = {
-    .mode        = DL_UART_MAIN_MODE_NORMAL,
-    .direction   = DL_UART_MAIN_DIRECTION_TX_RX,
-    .flowControl = DL_UART_MAIN_FLOW_CONTROL_NONE,
-    .parity      = DL_UART_MAIN_PARITY_NONE,
-    .wordLength  = DL_UART_MAIN_WORD_LENGTH_8_BITS,
-    .stopBits    = DL_UART_MAIN_STOP_BITS_ONE
-};
-
-SYSCONFIG_WEAK void SYSCFG_DL_RS_485_UART_init(void)
-{
-    DL_UART_Main_setClockConfig(RS_485_UART_INST, (DL_UART_Main_ClockConfig *) &gRS_485_UARTClockConfig);
-
-    DL_UART_Main_init(RS_485_UART_INST, (DL_UART_Main_Config *) &gRS_485_UARTConfig);
-    /*
-     * Configure baud rate by setting oversampling and baud rate divisors.
-     *  Target baud rate: 9600
-     *  Actual baud rate: 9576.04
-     */
-    DL_UART_Main_setOversampling(RS_485_UART_INST, DL_UART_OVERSAMPLING_RATE_3X);
-    DL_UART_Main_setBaudRateDivisor(RS_485_UART_INST, RS_485_UART_IBRD_33_kHZ_9600_BAUD, RS_485_UART_FBRD_33_kHZ_9600_BAUD);
-
-
-    /* Configure FIFOs */
-    DL_UART_Main_enableFIFOs(RS_485_UART_INST);
-    DL_UART_Main_setRXFIFOThreshold(RS_485_UART_INST, DL_UART_RX_FIFO_LEVEL_ONE_ENTRY);
-    DL_UART_Main_setTXFIFOThreshold(RS_485_UART_INST, DL_UART_TX_FIFO_LEVEL_1_2_EMPTY);
-
-    DL_UART_Main_enable(RS_485_UART_INST);
-}
 static const DL_UART_Main_ClockConfig gPutty_uartClockConfig = {
-    .clockSel    = DL_UART_MAIN_CLOCK_BUSCLK,
+    .clockSel    = DL_UART_MAIN_CLOCK_MFCLK,
     .divideRatio = DL_UART_MAIN_CLOCK_DIVIDE_RATIO_1
 };
 
@@ -448,20 +417,17 @@ SYSCONFIG_WEAK void SYSCFG_DL_Putty_uart_init(void)
     DL_UART_Main_init(Putty_uart_INST, (DL_UART_Main_Config *) &gPutty_uartConfig);
     /*
      * Configure baud rate by setting oversampling and baud rate divisors.
-     *  Target baud rate: 230400
-     *  Actual baud rate: 230263.16
+     *  Target baud rate: 9600
+     *  Actual baud rate: 9598.08
      */
     DL_UART_Main_setOversampling(Putty_uart_INST, DL_UART_OVERSAMPLING_RATE_16X);
-    DL_UART_Main_setBaudRateDivisor(Putty_uart_INST, Putty_uart_IBRD_35_MHZ_230400_BAUD, Putty_uart_FBRD_35_MHZ_230400_BAUD);
+    DL_UART_Main_setBaudRateDivisor(Putty_uart_INST, Putty_uart_IBRD_4_MHZ_9600_BAUD, Putty_uart_FBRD_4_MHZ_9600_BAUD);
 
 
     /* Configure Interrupts */
     DL_UART_Main_enableInterrupt(Putty_uart_INST,
-                                 DL_UART_MAIN_INTERRUPT_DMA_DONE_TX |
-                                 DL_UART_MAIN_INTERRUPT_EOT_DONE);
+                                 DL_UART_MAIN_INTERRUPT_RX);
 
-    /* Configure DMA Transmit Event */
-    DL_UART_Main_enableDMATransmitEvent(Putty_uart_INST);
     /* Configure FIFOs */
     DL_UART_Main_enableFIFOs(Putty_uart_INST);
     DL_UART_Main_setRXFIFOThreshold(Putty_uart_INST, DL_UART_RX_FIFO_LEVEL_ONE_ENTRY);
@@ -492,9 +458,9 @@ SYSCONFIG_WEAK void SYSCFG_DL_SPI_LCD_init(void) {
     /*
      * Set the bit rate clock divider to generate the serial output clock
      *     outputBitRate = (spiInputClock) / ((1 + SCR) * 2)
-     *     500000 = (70000000)/((1 + 69) * 2)
+     *     8750000 = (70000000)/((1 + 3) * 2)
      */
-    DL_SPI_setBitRateSerialClockDivider(SPI_LCD_INST, 69);
+    DL_SPI_setBitRateSerialClockDivider(SPI_LCD_INST, 3);
     /* Set RX and TX FIFO threshold levels */
     DL_SPI_setFIFOThreshold(SPI_LCD_INST, DL_SPI_RX_FIFO_LEVEL_1_2_FULL, DL_SPI_TX_FIFO_LEVEL_1_2_EMPTY);
     DL_SPI_enableInterrupt(SPI_LCD_INST, (DL_SPI_INTERRUPT_PARITY_ERROR |
@@ -544,23 +510,23 @@ SYSCONFIG_WEAK void SYSCFG_DL_SPI_TOUCH_init(void) {
     DL_SPI_enable(SPI_TOUCH_INST);
 }
 
-static const DL_DMA_Config gDMA_CH0Config = {
-    .transferMode   = DL_DMA_SINGLE_TRANSFER_MODE,
-    .extendedMode   = DL_DMA_NORMAL_MODE,
-    .destIncrement  = DL_DMA_ADDR_UNCHANGED,
-    .srcIncrement   = DL_DMA_ADDR_INCREMENT,
-    .destWidth      = DL_DMA_WIDTH_BYTE,
-    .srcWidth       = DL_DMA_WIDTH_BYTE,
-    .trigger        = Putty_uart_INST_DMA_TRIGGER,
-    .triggerType    = DL_DMA_TRIGGER_TYPE_EXTERNAL,
+/* ADC12_0 Initialization */
+static const DL_ADC12_ClockConfig gADC12_0ClockConfig = {
+    .clockSel       = DL_ADC12_CLOCK_ULPCLK,
+    .divideRatio    = DL_ADC12_CLOCK_DIVIDE_8,
+    .freqRange      = DL_ADC12_CLOCK_FREQ_RANGE_32_TO_40,
 };
-
-SYSCONFIG_WEAK void SYSCFG_DL_DMA_CH0_init(void)
+SYSCONFIG_WEAK void SYSCFG_DL_ADC12_0_init(void)
 {
-    DL_DMA_initChannel(DMA, DMA_CH0_CHAN_ID , (DL_DMA_Config *) &gDMA_CH0Config);
+    DL_ADC12_setClockConfig(ADC12_0_INST, (DL_ADC12_ClockConfig *) &gADC12_0ClockConfig);
+    DL_ADC12_configConversionMem(ADC12_0_INST, ADC12_0_ADCMEM_0,
+        DL_ADC12_INPUT_CHAN_0, DL_ADC12_REFERENCE_VOLTAGE_VDDA, DL_ADC12_SAMPLE_TIMER_SOURCE_SCOMP0, DL_ADC12_AVERAGING_MODE_DISABLED,
+        DL_ADC12_BURN_OUT_SOURCE_DISABLED, DL_ADC12_TRIGGER_MODE_AUTO_NEXT, DL_ADC12_WINDOWS_COMP_MODE_DISABLED);
+    DL_ADC12_setPowerDownMode(ADC12_0_INST,DL_ADC12_POWER_DOWN_MODE_MANUAL);
+    DL_ADC12_setSampleTime0(ADC12_0_INST,547);
+    /* Enable ADC12 interrupt */
+    DL_ADC12_clearInterruptStatus(ADC12_0_INST,(DL_ADC12_INTERRUPT_MEM0_RESULT_LOADED));
+    DL_ADC12_enableInterrupt(ADC12_0_INST,(DL_ADC12_INTERRUPT_MEM0_RESULT_LOADED));
+    DL_ADC12_enableConversions(ADC12_0_INST);
 }
-SYSCONFIG_WEAK void SYSCFG_DL_DMA_init(void){
-    SYSCFG_DL_DMA_CH0_init();
-}
-
 

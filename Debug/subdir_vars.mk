@@ -9,7 +9,7 @@ SYSCFG_SRCS += \
 ../new_prototype.syscfg 
 
 C_SRCS += \
-../main.c \
+../main_c_file.c \
 ./syscfg/ti_msp_dl_config.c \
 C:/tiM0/mspm0_sdk_2_06_00_05/source/ti/devices/msp/m0p/startup_system_files/ticlang/startup_mspm0g350x_ticlang.c 
 
@@ -25,7 +25,7 @@ GEN_MISC_DIRS += \
 ./syscfg/ 
 
 C_DEPS += \
-./main.d \
+./main_c_file.d \
 ./syscfg/ti_msp_dl_config.d \
 ./startup_mspm0g350x_ticlang.d 
 
@@ -33,7 +33,7 @@ GEN_OPTS += \
 ./syscfg/device.opt 
 
 OBJS += \
-./main.o \
+./main_c_file.o \
 ./syscfg/ti_msp_dl_config.o \
 ./startup_mspm0g350x_ticlang.o 
 
@@ -46,7 +46,7 @@ GEN_MISC_DIRS__QUOTED += \
 "syscfg\" 
 
 OBJS__QUOTED += \
-"main.o" \
+"main_c_file.o" \
 "syscfg\ti_msp_dl_config.o" \
 "startup_mspm0g350x_ticlang.o" 
 
@@ -56,7 +56,7 @@ GEN_MISC_FILES__QUOTED += \
 "syscfg\Event.dot" 
 
 C_DEPS__QUOTED += \
-"main.d" \
+"main_c_file.d" \
 "syscfg\ti_msp_dl_config.d" \
 "startup_mspm0g350x_ticlang.d" 
 
@@ -66,7 +66,7 @@ GEN_FILES__QUOTED += \
 "syscfg\ti_msp_dl_config.c" 
 
 C_SRCS__QUOTED += \
-"../main.c" \
+"../main_c_file.c" \
 "./syscfg/ti_msp_dl_config.c" \
 "C:/tiM0/mspm0_sdk_2_06_00_05/source/ti/devices/msp/m0p/startup_system_files/ticlang/startup_mspm0g350x_ticlang.c" 
 
