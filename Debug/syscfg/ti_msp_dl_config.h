@@ -110,14 +110,14 @@ extern "C" {
 #define Putty_uart_INST_FREQUENCY                                        4000000
 #define Putty_uart_INST_IRQHandler                              UART0_IRQHandler
 #define Putty_uart_INST_INT_IRQN                                  UART0_INT_IRQn
-#define GPIO_Putty_uart_RX_PORT                                            GPIOB
-#define GPIO_Putty_uart_TX_PORT                                            GPIOB
-#define GPIO_Putty_uart_RX_PIN                                     DL_GPIO_PIN_1
-#define GPIO_Putty_uart_TX_PIN                                     DL_GPIO_PIN_0
-#define GPIO_Putty_uart_IOMUX_RX                                 (IOMUX_PINCM13)
-#define GPIO_Putty_uart_IOMUX_TX                                 (IOMUX_PINCM12)
-#define GPIO_Putty_uart_IOMUX_RX_FUNC                  IOMUX_PINCM13_PF_UART0_RX
-#define GPIO_Putty_uart_IOMUX_TX_FUNC                  IOMUX_PINCM12_PF_UART0_TX
+#define GPIO_Putty_uart_RX_PORT                                            GPIOA
+#define GPIO_Putty_uart_TX_PORT                                            GPIOA
+#define GPIO_Putty_uart_RX_PIN                                    DL_GPIO_PIN_31
+#define GPIO_Putty_uart_TX_PIN                                    DL_GPIO_PIN_28
+#define GPIO_Putty_uart_IOMUX_RX                                  (IOMUX_PINCM6)
+#define GPIO_Putty_uart_IOMUX_TX                                  (IOMUX_PINCM3)
+#define GPIO_Putty_uart_IOMUX_RX_FUNC                   IOMUX_PINCM6_PF_UART0_RX
+#define GPIO_Putty_uart_IOMUX_TX_FUNC                   IOMUX_PINCM3_PF_UART0_TX
 #define Putty_uart_BAUD_RATE                                              (9600)
 #define Putty_uart_IBRD_4_MHZ_9600_BAUD                                     (26)
 #define Putty_uart_FBRD_4_MHZ_9600_BAUD                                      (3)
@@ -232,6 +232,10 @@ extern "C" {
 #define Control_port_fan_ctrl_relay_PORT                                 (GPIOA)
 #define Control_port_fan_ctrl_relay_PIN                          (DL_GPIO_PIN_8)
 #define Control_port_fan_ctrl_relay_IOMUX                        (IOMUX_PINCM19)
+/* Defines for wifi_ctrl: GPIOB.3 with pinCMx 16 on package pin 51 */
+#define Control_port_wifi_ctrl_PORT                                      (GPIOB)
+#define Control_port_wifi_ctrl_PIN                               (DL_GPIO_PIN_3)
+#define Control_port_wifi_ctrl_IOMUX                             (IOMUX_PINCM16)
 /* Defines for lp_state: GPIOA.18 with pinCMx 40 on package pin 11 */
 #define Input_Pin_port_lp_state_PORT                                     (GPIOA)
 #define Input_Pin_port_lp_state_PIN                             (DL_GPIO_PIN_18)

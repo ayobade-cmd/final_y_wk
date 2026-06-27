@@ -24,7 +24,7 @@
  * |____________________|_____-wifi_logo-|
  *
  */
-void draw_prof_ale_office_page(void)
+void draw_prof_ale_office_page(bool wifi_state)
 {
     fill_bufferWithBlack();
 
@@ -102,8 +102,13 @@ void draw_prof_ale_office_page(void)
     drawString2Buffer(100, 219, "OFF", 2.5); //LP
     drawString2Buffer(180, 210, "OFF", 2.5); //fan
 
-    // settings logo bottom-right
-    drawBitmap2Buffer(250, 184, 3, 2);
+    // wifi logo bottom-right
+    if (wifi_state) drawBitmap2Buffer(250, 184, 3, 2);
+
+    //wifi
+    drawString2Buffer(255, 153, "WI-FI", 2);
+
+
 
     flushBuffer2Disp();
 }

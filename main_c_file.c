@@ -1050,6 +1050,10 @@ uint8_t desiredAcState, desiredRefState, desiredLpState, desiredFanState = 0;
 // relay coil states
 uint8_t acRelayState, refRelayState, lpRelayState, fanRelayState, bat_val = 0;
 
+// wifi ctrl
+uint8_t wifiState, desiredWifiState, WifiRelayState = 0;
+
+
 //uint8_t relay_coil_state = 0;
 
 // utility defines
@@ -1124,6 +1128,10 @@ volatile bool fanToggleRequest = false;
 
 volatile uint8_t pendingDisplayMask = 0;
 volatile uint16_t displaySettleCountdown = 0;
+
+
+//const uint16_t wifiIcon[] = bitmaps[3];
+
 
 #define delay_t       (3500000)
 // ui functions for main, others are in added_files
@@ -1233,7 +1241,35 @@ void recoverDisplayAfterRelay(void)
 
 
 
-    draw_prof_ale_office_page();
+    draw_prof_ale_office_page(WifiRelayState);
+
+    DL_TimerG_setCaptureCompareValue(BACKLIGHT_CONTROL_INST, 900, DL_TIMER_CC_1_INDEX);
+
+    writeLoadState(Air_Conditioner, acDisplayState);
+    writeLoadState(Refrigerator, refDisplayState);
+    writeLoadState(Light_Point, lpDisplayState);
+    writeLoadState(Fan_Point, fanDisplayState);
+}
+
+void recoverDisplayAfterRelayMech(void)
+{
+    CS_HIGH();
+    TOUCH_CS_HIGH();
+
+    delay_ms(LCD_RELAY_SETTLE_MS);
+
+    RST_LOW();
+    delay_ms(20);
+    RST_HIGH();
+    delay_ms(120);
+
+    DL_TimerG_setCaptureCompareValue(BACKLIGHT_CONTROL_INST, 0, DL_TIMER_CC_1_INDEX);
+    start_lcd();
+    delay_ms(50);
+
+
+
+    draw_prof_ale_office_page(WifiRelayState);
 
     DL_TimerG_setCaptureCompareValue(BACKLIGHT_CONTROL_INST, 900, DL_TIMER_CC_1_INDEX);
 
@@ -1609,6 +1645,38 @@ void UART_SendString(const char *str)
     }
 }
 
+//void writeBitmapState(uint16_t x,
+//                      uint16_t y,
+//                      const uint8_t *bitmap,
+//                      uint16_t width,
+//                      uint16_t height,
+//                      uint16_t fgColor,
+//                      uint16_t bgColor,
+//                      bool state)
+//{
+//    uint16_t color;
+//
+//    if(state)
+//        color = fgColor;      // draw icon
+//    else
+//        color = bgColor;      // erase icon
+//
+//    for(uint16_t row = 0; row < height; row++)
+//    {
+//        for(uint16_t col = 0; col < width; col++)
+//        {
+//            uint16_t byteIndex = row * ((width + 7) / 8) + col / 8;
+//
+//            if(bitmap[byteIndex] & (0x80 >> (col & 7)))
+//            {
+//                LCD_DrawPixel(x + col,
+//                              y + row,
+//                              color);
+//            }
+//        }
+//    }
+//}
+
 #define UART_TX_DELAY (320000)
 
 int main(void)
@@ -1623,6 +1691,8 @@ int main(void)
 
     utilityPresent = util;
     prevUtility = util;
+
+    WifiRelayState = 0;
 
     // get state of loads
     acUnitState = readLoad(Air_Conditioner);
@@ -1664,7 +1734,7 @@ int main(void)
     delay_cycles(300);
 
     // draw page for office use
-    draw_prof_ale_office_page();
+    draw_prof_ale_office_page(WifiRelayState);
 
     // turn on backlight
     DL_TimerG_setCaptureCompareValue(BACKLIGHT_CONTROL_INST, 900, DL_TIMER_CC_1_INDEX);
@@ -1755,6 +1825,7 @@ int main(void)
             if (stableLPState != prevStableLPState)
             {
                 setLoadStateOnce(Light_Point, stableLPState);
+                recoverDisplayAfterRelayMech();
             }
             if (stableFanState != prevStableFanState)
             {
@@ -1813,17 +1884,17 @@ int main(void)
 
 //                relay_coil_state = !relay_coil_state;
 
-                if (acRelayState)     DL_GPIO_setPins(Control_port_ac_ctrl_relay_PORT, Control_port_ac_ctrl_relay_PIN);
-                else                  DL_GPIO_clearPins(Control_port_ac_ctrl_relay_PORT, Control_port_ac_ctrl_relay_PIN);
+                if (acRelayState)     {DL_GPIO_setPins(Control_port_ac_ctrl_relay_PORT, Control_port_ac_ctrl_relay_PIN); delay_cycles(delay_t); recoverDisplayAfterRelay();}
+                else                  {DL_GPIO_clearPins(Control_port_ac_ctrl_relay_PORT, Control_port_ac_ctrl_relay_PIN); delay_cycles(delay_t); recoverDisplayAfterRelay();}
 
-                if (refRelayState)    DL_GPIO_setPins(Control_port_ref_ctrl_relay_PORT, Control_port_ref_ctrl_relay_PIN);
-                else                  DL_GPIO_clearPins(Control_port_ref_ctrl_relay_PORT, Control_port_ref_ctrl_relay_PIN);
+                if (refRelayState)    {DL_GPIO_setPins(Control_port_ref_ctrl_relay_PORT, Control_port_ref_ctrl_relay_PIN); delay_cycles(delay_t); recoverDisplayAfterRelay();}
+                else                  {DL_GPIO_clearPins(Control_port_ref_ctrl_relay_PORT, Control_port_ref_ctrl_relay_PIN); delay_cycles(delay_t); recoverDisplayAfterRelay();}
 
                 if (lpRelayState)     {DL_GPIO_setPins(Control_port_lp_ctrl_relay_PORT, Control_port_lp_ctrl_relay_PIN); delay_cycles(delay_t); recoverDisplayAfterRelay();}
                 else                  {DL_GPIO_clearPins(Control_port_lp_ctrl_relay_PORT, Control_port_lp_ctrl_relay_PIN); delay_cycles(delay_t); recoverDisplayAfterRelay();}
 
-                if (fanRelayState)    DL_GPIO_setPins  (Control_port_fan_ctrl_relay_PORT, Control_port_fan_ctrl_relay_PIN);
-                else                  DL_GPIO_clearPins(Control_port_fan_ctrl_relay_PORT, Control_port_fan_ctrl_relay_PIN);
+                if (fanRelayState)    {DL_GPIO_setPins  (Control_port_fan_ctrl_relay_PORT, Control_port_fan_ctrl_relay_PIN); delay_cycles(delay_t); recoverDisplayAfterRelay();}
+                else                  {DL_GPIO_clearPins(Control_port_fan_ctrl_relay_PORT, Control_port_fan_ctrl_relay_PIN); delay_cycles(delay_t); recoverDisplayAfterRelay();}
 
 
                 delay_cycles(250000);  // slightly longer for stability
@@ -1854,8 +1925,8 @@ int main(void)
                     // toggle relay statw
                     acRelayState = !acRelayState;
 
-                    if (acRelayState) DL_GPIO_setPins(Control_port_ac_ctrl_relay_PORT, Control_port_ac_ctrl_relay_PIN);
-                    else                  DL_GPIO_clearPins(Control_port_ac_ctrl_relay_PORT, Control_port_ac_ctrl_relay_PIN);
+                    if (acRelayState) {DL_GPIO_setPins(Control_port_ac_ctrl_relay_PORT, Control_port_ac_ctrl_relay_PIN); delay_cycles(delay_t); recoverDisplayAfterRelay();}
+                    else                  {DL_GPIO_clearPins(Control_port_ac_ctrl_relay_PORT, Control_port_ac_ctrl_relay_PIN); delay_cycles(delay_t); recoverDisplayAfterRelay();}
                 }
                 if (pointInBox(x, y, ref_x1, ref_x2, ref_y1, ref_y2))       // REFRIGERATOR TOUCH CONTROL
                 {
@@ -1865,8 +1936,8 @@ int main(void)
                     // toggle relay statw
                     refRelayState = !refRelayState;
 
-                    if (refRelayState) DL_GPIO_setPins(Control_port_ref_ctrl_relay_PORT, Control_port_ref_ctrl_relay_PIN);
-                    else             DL_GPIO_clearPins(Control_port_ref_ctrl_relay_PORT, Control_port_ref_ctrl_relay_PIN);
+                    if (refRelayState) {DL_GPIO_setPins(Control_port_ref_ctrl_relay_PORT, Control_port_ref_ctrl_relay_PIN); delay_cycles(delay_t); recoverDisplayAfterRelay();}
+                    else             {DL_GPIO_clearPins(Control_port_ref_ctrl_relay_PORT, Control_port_ref_ctrl_relay_PIN); delay_cycles(delay_t); recoverDisplayAfterRelay();}
                 }
                 if (pointInBox(x, y, lp_x1, lp_x2, lp_y1, lp_y2))          // LIGHT POINT TOUCH CONTROL
                 {
@@ -1889,8 +1960,20 @@ int main(void)
 //                    relay_coil_state = !relay_coil_state;
                     fanRelayState = !fanRelayState;
 
-                    if (fanRelayState) DL_GPIO_setPins(Control_port_fan_ctrl_relay_PORT, Control_port_fan_ctrl_relay_PIN);
-                    else               DL_GPIO_clearPins(Control_port_fan_ctrl_relay_PORT, Control_port_fan_ctrl_relay_PIN);
+                    if (fanRelayState) {DL_GPIO_setPins(Control_port_fan_ctrl_relay_PORT, Control_port_fan_ctrl_relay_PIN); delay_cycles(delay_t); recoverDisplayAfterRelay();}
+                    else               {DL_GPIO_clearPins(Control_port_fan_ctrl_relay_PORT, Control_port_fan_ctrl_relay_PIN); delay_cycles(delay_t); recoverDisplayAfterRelay();}
+                }
+                if (pointInBox(x, y, wif_x1, wif_x2, wif_y1, wif_y2))          // WIFI CONTROL
+                {
+                    delay_ms(500);
+                    setLoadStateOnce(Wifi_ctrl, !desiredWifiState);
+
+                    // toggle relay statw
+//                    relay_coil_state = !relay_coil_state;
+                    WifiRelayState = !WifiRelayState;
+
+                    if (WifiRelayState) {DL_GPIO_setPins(Control_port_wifi_ctrl_PORT, Control_port_wifi_ctrl_PIN); delay_cycles(delay_t); recoverDisplayAfterRelay();}
+                    else            {DL_GPIO_clearPins(Control_port_wifi_ctrl_PORT, Control_port_wifi_ctrl_PIN); delay_cycles(delay_t); recoverDisplayAfterRelay();}
                 }
             }
         }

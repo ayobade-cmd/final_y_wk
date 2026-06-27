@@ -180,6 +180,8 @@ SYSCONFIG_WEAK void SYSCFG_DL_GPIO_init(void)
 
     DL_GPIO_initDigitalOutput(Control_port_fan_ctrl_relay_IOMUX);
 
+    DL_GPIO_initDigitalOutput(Control_port_wifi_ctrl_IOMUX);
+
     DL_GPIO_initDigitalInputFeatures(Input_Pin_port_lp_state_IOMUX,
 		 DL_GPIO_INVERSION_DISABLE, DL_GPIO_RESISTOR_PULL_DOWN,
 		 DL_GPIO_HYSTERESIS_DISABLE, DL_GPIO_WAKEUP_DISABLE);
@@ -218,12 +220,14 @@ SYSCONFIG_WEAK void SYSCFG_DL_GPIO_init(void)
 		GPIO_test_LEDs_My_pin2_Red_PIN |
 		GPIO_test_LEDs_My_pin2_Green_PIN |
 		Control_port_lp_ctrl_relay_PIN |
-		Control_port_ref_ctrl_relay_PIN);
+		Control_port_ref_ctrl_relay_PIN |
+		Control_port_wifi_ctrl_PIN);
     DL_GPIO_enableOutput(GPIOB, GPIO_test_LEDs_My_Pin1_Blue_PIN |
 		GPIO_test_LEDs_My_pin2_Red_PIN |
 		GPIO_test_LEDs_My_pin2_Green_PIN |
 		Control_port_lp_ctrl_relay_PIN |
-		Control_port_ref_ctrl_relay_PIN);
+		Control_port_ref_ctrl_relay_PIN |
+		Control_port_wifi_ctrl_PIN);
     DL_GPIO_setLowerPinsPolarity(GPIOB, DL_GPIO_PIN_12_EDGE_FALL |
 		DL_GPIO_PIN_9_EDGE_FALL);
     DL_GPIO_setUpperPinsPolarity(GPIOB, DL_GPIO_PIN_24_EDGE_RISE_FALL);

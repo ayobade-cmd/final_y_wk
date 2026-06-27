@@ -121,21 +121,21 @@ endif
 
 # Add inputs and outputs from these tool invocations to the build variables 
 EXE_OUTPUTS += \
-system_to_be_deployed.out \
+latest_prototype.out \
 
 EXE_OUTPUTS__QUOTED += \
-"system_to_be_deployed.out" \
+"latest_prototype.out" \
 
 
 # All Target
 all: $(OBJS) $(GEN_CMDS)
-	@$(MAKE) --no-print-directory -Onone "system_to_be_deployed.out"
+	@$(MAKE) --no-print-directory -Onone "latest_prototype.out"
 
 # Tool invocations
-system_to_be_deployed.out: $(OBJS) $(GEN_CMDS)
+latest_prototype.out: $(OBJS) $(GEN_CMDS)
 	@echo 'Building target: "$@"'
 	@echo 'Invoking: Arm Linker'
-	"C:/ti/ccs/ccs1250/ccs/tools/compiler/ti-cgt-armllvm_3.2.0.LTS/bin/tiarmclang.exe" -march=thumbv6m -mcpu=cortex-m0plus -mfloat-abi=soft -mlittle-endian -mthumb -Og -D__MSPM0G3507__ -g -Wl,-m"system_to_be_deployed.map" -Wl,--heap_size=0 -Wl,--stack_size=256 -Wl,-i"C:/ti/ccs/ccs1250/ccs/tools/compiler/ti-cgt-armllvm_3.2.0.LTS/lib" -Wl,--reread_libs -Wl,--diag_wrap=off -Wl,--display_error_number -Wl,--warn_sections -Wl,--xml_link_info="system_to_be_deployed_linkInfo.xml" -Wl,--rom_model -o "system_to_be_deployed.out" $(ORDERED_OBJS)
+	"C:/ti/ccs/ccs1250/ccs/tools/compiler/ti-cgt-armllvm_3.2.0.LTS/bin/tiarmclang.exe" -march=thumbv6m -mcpu=cortex-m0plus -mfloat-abi=soft -mlittle-endian -mthumb -Og -D__MSPM0G3507__ -g -Wl,-m"latest_prototype.map" -Wl,--heap_size=0 -Wl,--stack_size=256 -Wl,-i"C:/ti/ccs/ccs1250/ccs/tools/compiler/ti-cgt-armllvm_3.2.0.LTS/lib" -Wl,--reread_libs -Wl,--diag_wrap=off -Wl,--display_error_number -Wl,--warn_sections -Wl,--xml_link_info="latest_prototype_linkInfo.xml" -Wl,--rom_model -o "latest_prototype.out" $(ORDERED_OBJS)
 	@echo 'Finished building target: "$@"'
 	@echo ' '
 

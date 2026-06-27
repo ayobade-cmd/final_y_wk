@@ -74,6 +74,7 @@ char test[10];
 #define Refrigerator     1
 #define Light_Point      2
 #define Fan_Point        3
+#define Wifi_ctrl        4
 
 // define boundaries for touch
 #define ac_x1 850
